@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0b">
+<title>FACTORY EMPIRE</title>
+<style>
+:root{--bg:#090a0b;--panel:#151719;--panel2:#1d2022;--gold:#d5a94f;--gold2:#f0d18a;--muted:#9a9da0;--line:#39342a;--green:#80b78b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#34302a 0,#121314 35%,var(--bg) 72%);color:#f4f1e9;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;border-bottom:1px solid var(--line);background:#0b0c0ddd;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:20px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.hero{border:1px solid #6b542d;border-radius:18px;padding:18px;background:linear-gradient(135deg,#27231b,#121416 60%,#302516);box-shadow:0 12px 40px #0008}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:25px;margin:7px 0}.hero p{color:#c6c0b4;margin:0;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stat,.card{background:linear-gradient(145deg,#1c1f20,#121415);border:1px solid #37332a;border-radius:14px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:var(--gold2);font-size:19px;margin-top:4px}
+.section{display:none}.section.active{display:block}.section-title{font-size:18px;margin:20px 2px 10px}.card{margin-bottom:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.gold{color:var(--gold2)}.big{font-size:21px;font-weight:800}.btn{border:1px solid #98763b;background:linear-gradient(135deg,#d9b45e,#9d722c);color:#17130b;font-weight:800;padding:11px 14px;border-radius:10px;cursor:pointer}.btn.secondary{background:#242729;color:#eee;border-color:#49443a}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.factory-art{height:125px;border-radius:12px;background:linear-gradient(180deg,#33302a,#17191a);display:flex;align-items:center;justify-content:center;font-size:54px;margin-bottom:12px;border:1px solid #4b402d}
+.progress{height:8px;background:#303234;border-radius:9px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#98702e,#f1d58f);width:35%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101213f2;border-top:1px solid #51432b;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:4;backdrop-filter:blur(12px)}
+nav button{background:none;border:0;color:#9da0a0;font-size:10px;padding:5px 1px}nav button strong{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:var(--gold2)}
+.notice{font-size:12px;color:#b5b0a5;line-height:1.5;margin-top:10px}.tag{font-size:10px;color:var(--gold2);border:1px solid #70582e;border-radius:20px;padding:4px 8px}
+@media(min-width:600px){main{padding-top:24px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ FACTORY EMPIRE</div><div class="sub">ПРОМЫШЛЕННАЯ ИМПЕРИЯ · СЕЗОН 1</div></header>
+<main>
+<div class="hero"><div class="eyebrow">Ваша империя начинается здесь</div><h1>Построй. Производи. Доминируй.</h1><p>Развивайте фабрики, нанимайте персонал и превращайте энергию в капитал. Производство продолжается, пока вас нет — до 24 часов.</p></div>
+<div class="stats">
+ <div class="stat"><small>Монеты</small><b id="coins">100</b></div>
+ <div class="stat"><small>Энергия</small><b id="energy">0</b></div>
+ <div class="stat"><small>Уровень</small><b id="level">1</b></div>
+</div>
+<section id="factory" class="section active">
+ <div class="section-title">🏭 Мои фабрики</div>
+ <div class="card"><div class="factory-art">🏭</div><div class="row"><div><b>Малая сборочная фабрика</b><div class="muted">Уровень 1 · Стартовое предприятие</div></div><span class="tag">РАБОТАЕТ</span></div><div class="progress"><span id="productionBar"></span></div><div class="row"><span class="muted">Производство</span><b class="gold" id="rate">1.25 энергии/ч</b></div><div class="actions"><button class="btn" onclick="collect()">Собрать энергию</button><button class="btn secondary" onclick="upgrade()">Улучшить · <span id="upgradeCost">150</span> 🪙</button></div></div>
+ <div class="card"><div class="row"><b>Новая площадка</b><span class="tag">ЗАБЛОКИРОВАНО</span></div><p class="muted">Постройте вторую фабрику, чтобы расширить производство.</p><button class="btn secondary" onclick="buyFactory()">Купить фабрику · 500 🪙</button></div>
+</section>
+<section id="workers" class="section"><div class="section-title">👷 Рабочие</div><div class="card"><div class="row"><b>Обычный рабочий</b><b class="gold">1.25 энергии/ч</b></div><p class="muted">Базовый сотрудник производственной линии.</p><div class="row"><span>Зарплата</span><b>5 🪙 / час</b></div><button class="btn" onclick="hire()">Нанять · 75 🪙</button></div><div class="card"><b>Серебряный и золотой персонал</b><p class="muted">Будут доступны после исследования кадрового отдела.</p></div></section>
+<section id="office" class="section"><div class="section-title">🏢 Офис и обмен</div><div class="card"><p class="muted">Обменивайте произведённую энергию на монеты по базовому курсу.</p><div class="row"><span>Курс обмена</span><b class="gold">1 энергия = 0.5 монеты</b></div><div class="actions"><button class="btn" onclick="exchange()">Обменять всю энергию</button></div></div><div class="card"><b>Штаб-квартира</b><p class="muted">Улучшения офиса, исследования и новые производственные лицензии появятся в следующих версиях.</p></div></section>
+<section id="rating" class="section"><div class="section-title">🏆 Рейтинг</div><div class="card"><b>Глобальный рейтинг</b><p class="muted">Таблица лидеров подключится после запуска серверной базы данных. Сейчас прогресс хранится на этом устройстве.</p><span class="tag">ЛОКАЛЬНЫЙ ПРОТОТИП</span></div></section>
+<section id="profile" class="section"><div class="section-title">👤 Профиль</div><div class="card"><div class="row"><b>Основатель империи</b><span class="tag">НОВИЧОК</span></div><p class="muted">Ваш прогресс автоматически сохраняется на устройстве. Офлайн-доход ограничен 24 часами.</p><div class="row"><span>Всего собрано энергии</span><b id="total">0</b></div><button class="btn secondary" onclick="resetGame()">Сбросить демо-прогресс</button></div></section>
+<p class="notice">Демо-версия: это игровой прототип интерфейса. Для реальной многопользовательской игры понадобятся сервер, база данных, проверка Telegram WebApp и защита транзакций. Не используйте реальные платежи в этой версии.</p>
+</main>
+<nav>
+<button class="active" data-tab="factory"><strong>🏭</strong>Фабрики</button>
+<button data-tab="workers"><strong>👷</strong>Рабочие</button>
+<button data-tab="office"><strong>🏢</strong>Офис</button>
+<button data-tab="rating"><strong>🏆</strong>Рейтинг</button>
+<button data-tab="profile"><strong>👤</strong>Профиль</button>
+</nav>
+<script>
+const KEY='factoryEmpireDemoV1';
+let s=JSON.parse(localStorage.getItem(KEY)||'null')||{coins:100,energy:0,level:1,rate:1.25,last:Date.now(),total:0,workers:0};
+function save(){localStorage.setItem(KEY,JSON.stringify(s));render()}
+function accrue(){let now=Date.now(),hours=Math.min(24,Math.max(0,(now-s.last)/3600000));let earned=hours*s.rate;s.energy+=earned;s.total+=earned;s.last=now;save()}
+function render(){document.getElementById('coins').textContent=Math.floor(s.coins).toLocaleString('ru-RU');document.getElementById('energy').textContent=s.energy.toFixed(2);document.getElementById('level').textContent=s.level;document.getElementById('rate').textContent=s.rate.toFixed(2)+' энергии/ч';document.getElementById('upgradeCost').textContent=150*s.level;document.getElementById('total').textContent=s.total.toFixed(2);document.getElementById('productionBar').style.width=Math.min(100,s.energy/10*100)+'%'}
+function collect(){accrue();alert('Производство обновлено. Энергия доступна в офисе для обмена.')}
+function exchange(){if(s.energy<=0)return alert('Пока нет энергии для обмена.');let c=s.energy*.5;s.coins+=c;s.energy=0;save();alert('Обмен завершён: +'+c.toFixed(2)+' монет.')}
+function upgrade(){let cost=150*s.level;if(s.coins<cost)return alert('Недостаточно монет.');s.coins-=cost;s.level++;s.rate*=1.35;save()}
+function hire(){if(s.coins<75)return alert('Недостаточно монет.');s.coins-=75;s.workers++;s.rate+=.25;save();alert('Рабочий нанят. Производство увеличено.')}
+function buyFactory(){if(s.coins<500)return alert('Нужно 500 монет.');alert('В следующем обновлении откроем строительство дополнительных фабрик.')}
+function resetGame(){if(confirm('Удалить весь демо-прогресс?')){localStorage.removeItem(KEY);location.reload()}}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active')}));
+accrue();setInterval(()=>{let now=Date.now(),hours=Math.min(24,Math.max(0,(now-s.last)/3600000));if(hours>0.005){let e=hours*s.rate;s.energy+=e;s.total+=e;s.last=now;save()}},30000);
+</script>
+</body></html>
